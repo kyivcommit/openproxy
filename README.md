@@ -10,6 +10,12 @@ A macOS menu bar app that transparently sits between your coding agents (opencod
 
 macOS 14+ only.
 
+## Where to start
+
+- **Choosing a provider** — [Smart price](#smart-price) explains the policy. Compare the [ranking logic](Sources/OpenProxyCore/EndpointRanking.swift) with its [test cases](Tests/OpenProxyCoreTests/EndpointRankingTests.swift).
+- **Handling delays** — [FlexController](Sources/OpenProxyCore/FlexController.swift) manages retry and fallback behavior. The [tests](Tests/OpenProxyCoreTests/FlexControllerTests.swift) show how the policy behaves under different conditions.
+- **Before installing** — review [First launch](#first-launch) and [Security notes](#security-notes) for the system changes and trust requirements.
+
 ## How it works
 
 1. First launch sets up a local CA (name-constrained to `openrouter.ai`) as a **per-user** trusted root in your **login keychain**. While the app runs, a line `127.0.0.1 openrouter.ai # openproxy` is in `/etc/hosts`; quitting the app removes it.
